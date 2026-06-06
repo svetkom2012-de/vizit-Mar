@@ -1,0 +1,542 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Марокко | Сказка для туристов</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEF9F2;
+            color: #1E2A2E;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Профессиональная цветовая схема */
+        :root {
+            --accent: #D94A1F;
+            --accent-light: #F2673A;
+            --accent-glow: rgba(217, 74, 31, 0.2);
+            --deep-terra: #8B3C1C;
+            --sand: #F2E3D5;
+            --warm-gold: #E6B36E;
+            --dark-ink: #1E2A2E;
+            --soft-bg: #FFF9F5;
+            --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --hover-shadow: 0 30px 40px -16px rgba(0, 0, 0, 0.15);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Герой с градиентным заголовком */
+        .hero {
+            padding: 80px 0 64px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(217, 74, 31, 0.12);
+        }
+
+        .gradient-title {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #D94A1F, #F09C5A, #E6B36E);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+            animation: shimmer 6s ease infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-sub {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #4B3B2E;
+            max-width: 720px;
+            margin: 0 auto 2rem auto;
+            background: rgba(217, 74, 31, 0.05);
+            backdrop-filter: blur(2px);
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            letter-spacing: -0.2px;
+        }
+
+        .hero .sub-quote {
+            font-size: 1.1rem;
+            color: #5B4B3C;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(217, 74, 31, 0.3);
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-terra);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(217, 74, 31, 0.5);
+        }
+
+        /* общий стиль секций */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2C3A3F;
+            letter-spacing: -0.3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--warm-gold));
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Карточки навыков (с анимацией при наведении) */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(230, 179, 110, 0.2);
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--warm-gold);
+            background: #FFFFFF;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            background: linear-gradient(145deg, #FEF1E6, #FFE5D6);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            margin: 0 auto 20px;
+            color: var(--accent);
+            transition: 0.2s;
+        }
+
+        .skill-card:hover .skill-icon {
+            background: var(--accent);
+            color: white;
+            transform: rotate(3deg);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2C3A3F;
+        }
+
+        .skill-card p {
+            color: #5A6A6F;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        /* Кейсы (выделенные блоки) */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .case-item {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.25s;
+            border: 1px solid rgba(217, 74, 31, 0.1);
+        }
+
+        .case-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.12);
+            border-color: var(--accent-light);
+        }
+
+        .case-content {
+            padding: 28px 24px 32px;
+            position: relative;
+        }
+
+        .case-tag {
+            display: inline-block;
+            background: rgba(217, 74, 31, 0.1);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .case-item h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1E2A2E;
+        }
+
+        .case-item p {
+            color: #5E6F74;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .case-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: gap 0.2s;
+        }
+
+        .case-link i {
+            transition: transform 0.2s;
+        }
+
+        .case-link:hover {
+            gap: 12px;
+        }
+
+        .case-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Сетка инструментов в виде тегов */
+        .tools-tags {
+            background: #FFFFFFE6;
+            backdrop-filter: blur(2px);
+            border-radius: 64px;
+            padding: 32px 36px;
+            margin-top: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #FFE2CE;
+        }
+
+        .tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 20px;
+        }
+
+        .tool-tag {
+            background: #FEF4EC;
+            color: #A04927;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(217, 74, 31, 0.2);
+            cursor: default;
+            backdrop-filter: blur(4px);
+        }
+
+        .tool-tag i {
+            margin-right: 8px;
+            color: var(--accent);
+        }
+
+        .tool-tag:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 8px 16px -8px rgba(217, 74, 31, 0.4);
+        }
+
+        .tool-tag:hover i {
+            color: white;
+        }
+
+        /* footer */
+        .footer {
+            background: #1E2A2E;
+            color: #D9CBBF;
+            text-align: center;
+            padding: 40px 24px;
+            border-radius: 40px 40px 0 0;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивный дизайн */
+        @media (max-width: 850px) {
+            .container {
+                padding: 0 24px;
+            }
+            .gradient-title {
+                font-size: 2.6rem;
+            }
+            .hero-sub {
+                font-size: 1.2rem;
+                padding: 0.4rem 1.4rem;
+            }
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            .skill-card h3 {
+                font-size: 1.3rem;
+            }
+            .case-item h3 {
+                font-size: 1.4rem;
+            }
+            .tools-tags {
+                padding: 24px 20px;
+                border-radius: 48px;
+            }
+            .tool-tag {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .hero {
+                padding: 48px 0 40px;
+            }
+            .gradient-title {
+                font-size: 2rem;
+            }
+            .hero-sub {
+                font-size: 1rem;
+            }
+            .btn-primary {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+            .skills-grid, .cases-grid {
+                gap: 24px;
+            }
+            .skill-card {
+                padding: 28px 16px;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .tool-tag {
+                padding: 6px 16px;
+            }
+            .tools-tags {
+                border-radius: 36px;
+            }
+        }
+
+        /* декоративные акценты */
+        .accent-border {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+        i, .fas, .far {
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero заголовок с эффектом прозрачности градиента -->
+    <div class="hero">
+        <h1 class="gradient-title">Марокко — прекрасная страна<br>для туристов</h1>
+        <div class="hero-sub">
+            <i class="fas fa-star-of-life" style="font-size: 0.9rem; margin-right: 6px; color: #D94A1F;"></i> 
+            Приезжайте в гости, мы вам откроем сказку!
+        </div>
+        <p class="sub-quote">✨ Горы, пустыни, медины и океан — культура, которая вдохновляет ✨</p>
+        <a href="#" class="btn-primary"><i class="fas fa-map-marked-alt"></i> Планировать путешествие</a>
+    </div>
+
+    <!-- КАРТОЧКИ НАВЫКОВ (с анимацией при наведении) -->
+    <section>
+        <div class="section-header">
+            <h2>Навыки, которые ты откроешь в Марокко</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-compass"></i></div>
+                <h3>Ориентация в медине</h3>
+                <p>Лабиринты старинных улочек Феса и Марракеша разовьют чутьё настоящего исследователя.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-hand-sparkles"></i></div>
+                <h3>Искусство торга</h3>
+                <p>Настоящий мастер-класс на базарах: вы станете профи в выгодных покупках и ювелирном торге.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Приготовление тажина</h3>
+                <p>Секретные специи и томление на углях — кулинарный навык, удивляющий друзей дома.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-camera-retro"></i></div>
+                <h3>Фотография закатов в пустыне</h3>
+                <p>Дюны Сахары и золотой свет — поймать кадр мечты станет вашим супер-скиллом.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРИМЕРЫ КЕЙСОВ (в выделенных блоках) -->
+    <section style="padding-top: 20px;">
+        <div class="section-header">
+            <h2>✨ Истории сказочных путешествий ✨</h2>
+        </div>
+        <div class="cases-grid">
+            <div class="case-item">
+                <div class="case-content">
+                    <span class="case-tag"><i class="fas fa-flag-checkered"></i> Кейс #1</span>
+                    <h3>Ночь в пустыне Сахара</h3>
+                    <p>Палаточный лагерь под звездами, барабаны бедуинов и восход над эргом Шебби — впечатления на всю жизнь.</p>
+                    <a href="#" class="case-link">Узнать маршрут <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="case-item">
+                <div class="case-content">
+                    <span class="case-tag"><i class="fas fa-flag-checkered"></i> Кейс #2</span>
+                    <h3>Синий жемчуг — Шефшауэн</h3>
+                    <p>Фотопрогулка по лазурным улочкам, мастер-класс по натуральным красителям и горные виды Рифа.</p>
+                    <a href="#" class="case-link">Изучить опыт <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="case-item">
+                <div class="case-content">
+                    <span class="case-tag"><i class="fas fa-flag-checkered"></i> Кейс #3</span>
+                    <h3>Гастротур по Марракешу</h3>
+                    <p>От площади Джемаа-эль-Фна до уютных риадов: дегустация мятного чая, кус-куса и медовых сладостей.</p>
+                    <a href="#" class="case-link">Вдохновиться меню <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕТКА ИНСТРУМЕНТОВ (в виде тегов) -->
+    <section style="padding-top: 30px;">
+        <div class="section-header">
+            <h2>🗺️ Инструменты для настоящего путешественника</h2>
+            <p style="max-width: 620px; margin: 12px auto 0; color:#5A6A6F;">Тэги впечатлений, которые помогут погрузиться в марокканскую сказку</p>
+        </div>
+        <div class="tools-tags">
+            <div class="tags-grid">
+                <div class="tool-tag"><i class="fas fa-mountain"></i> Атласские горы</div>
+                <div class="tool-tag"><i class="fas fa-people-arrows"></i> Риады & гостевые дома</div>
+                <div class="tool-tag"><i class="fas fa-caravan"></i> Караван-сараи</div>
+                <div class="tool-tag"><i class="fas fa-mosque"></i> Мечеть Хасана II</div>
+                <div class="tool-tag"><i class="fas fa-spa"></i> Хаммам & скрабы</div>
+                <div class="tool-tag"><i class="fas fa-shoe-prints"></i> Бабуши & кожаные изделия</div>
+                <div class="tool-tag"><i class="fas fa-wine-bottle"></i> Мятный чай по-мароккански</div>
+                <div class="tool-tag"><i class="fas fa-map"></i> Медины ЮНЕСКО</div>
+                <div class="tool-tag"><i class="fas fa-sun"></i> Закаты в Агадире</div>
+                <div class="tool-tag"><i class="fas fa-gem"></i> Сады Мажорель</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Footer с акцентной линией -->
+<div class="footer">
+    <p><i class="fas fa-crown" style="color: #E6B36E; margin-right: 8px;"></i> Марокко — двери в сказку всегда открыты. </p>
+    <p style="margin-top: 12px;">✨ Открой для себя магию красного города, белых пляжей и золотых дюн ✨</p>
+    <div style="margin-top: 18px;">
+        <span style="opacity: 0.6;">📞 Туристический офис | Путеводители и советы</span>
+    </div>
+</div>
+
+<!-- необязательный декоративный скрипт для динамического акцента (необязательно, но для плавности) -->
+<script>
+    // Просто небольшая интерактивная мягкость - для смены иконок при наведении на карточки (чисто украшательство)
+    const cards = document.querySelectorAll('.skill-card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            const iconDiv = card.querySelector('.skill-icon i');
+            if(iconDiv) iconDiv.style.transform = 'scale(1.05)';
+        });
+        card.addEventListener('mouseleave', () => {
+            const iconDiv = card.querySelector('.skill-icon i');
+            if(iconDiv) iconDiv.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body>
+</html>
